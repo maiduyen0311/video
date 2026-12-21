@@ -1,0 +1,7 @@
+# Chỉ đưa video thành phẩm lên git; mọi thứ khác ở lại máy.
+*
+!.gitignore
+!.gitattributes
+!khunglong01/
+!khunglong01/khunglong01-dai-16x9.mp4
+!khunglong01/khunglong01-dai-anh-bia.jpg

@@ -1,16 +1,29 @@
-# Chỉ đưa video thành phẩm lên git; mọi thứ khác ở lại máy.
-*
-!.gitignore
-!.gitattributes
-!khunglong01/
-!khunglong01/khunglong01-dai-16x9.mp4
-!khunglong01/khunglong01-dai-anh-bia.jpg
-!khunglong02/
-!khunglong02/khunglong02-dai-16x9.mp4
-!khunglong02/khunglong02-dai-anh-bia.jpg
-!khunglong03/
-!khunglong03/khunglong03-dai-16x9.mp4
-!khunglong03/khunglong03-dai-anh-bia.jpg
-!khunglong04/
-!khunglong04/khunglong04-dai-16x9.mp4
-!khunglong04/khunglong04-dai-anh-bia.jpg
+# Đưa lên git: kế hoạch, kịch bản, code, hình nhân vật, bộ nhớ đệm giọng đọc, video thành phẩm (LFS).
+# Để lại trên máy: thứ dựng lại được hoặc quá nặng.
+
+# file tạm / log
+__pycache__/
+*.pyc
+*.log
+*.err
+*.out
+cong-cu/hoat_hinh/ts.txt
+cong-cu/hoat_hinh/sheet.png
+cong-cu/hoat_hinh/animals*.png
+cong-cu/hoat_hinh/scenes.png
+
+# ảnh xem trước, thư mục thử, phần render tạm
+_preview/
+khunglong*thu/
+
+# âm thanh dựng lại được từ cong-cu/cache (chạy lại tts)
+*/audio/*.wav
+*/audio/*.mp3
+
+# ảnh / video tải từ web cho Tập 1 cũ (tải lại bằng cong-cu/tim_anh*.py, tim_video.py), quá nặng
+cong-cu/img/
+cong-cu/vid/
+
+# video Tập 1 "sinh vật" + shorts: quá nặng cho hạn mức LFS miễn phí
+tap01/*.mp4
+tap01/shorts/*.mp4

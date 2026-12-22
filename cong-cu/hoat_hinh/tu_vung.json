@@ -1,0 +1,52 @@
+{
+ "_ghi_chu": "BẢNG TỪ VỰNG CHUẨN (khóa). Khóa = cách viết trên phụ đề; giá trị = cách giọng đọc phát âm. Quy tắc đọc: -saurus = 'xo rút', -don = 'đôn', -pteryx = 'óp tê rích', -raptor = 'ráp tơ'. Kịch bản chỉ cần viết tên gốc; tts_hoathinh.py tự áp bảng này và CHẶN nếu có từ lạ / viết sai.",
+ "nhan_vat": {
+  "Đô": "Đô",
+  "Xu": "Xu"
+ },
+ "cam_viet": {
+  "Su": "Xu",
+  "Xù": "Xu",
+  "Sù": "Xu",
+  "Đo": "Đô"
+ },
+ "ten": {
+  "Anomalocaris": "A nô ma lô ca rít",
+  "Arthropleura": "Ác thơ rô plơ ra",
+  "Dimetrodon": "Đai mê trô đôn",
+  "Dunkleosteus": "Đăn cơ lốt tê út",
+  "Eoraptor": "Ê ô ráp tơ",
+  "Lystrosaurus": "Lít trô xo rút",
+  "Meganeura": "Mê ga nơ ra",
+  "Tiktaalik": "Tích ta lích",
+  "Cambri": "Cam bri",
+  "Argentina": "Ác hen ti na",
+  "Eohippus": "Ê ô híp pút",
+  "Glyptodon": "Gờ líp tô đôn",
+  "Lascaux": "Lát cô",
+  "Megalodon": "Mê ga lô đôn",
+  "Pakicetus": "Pa ki xê tút",
+  "Paraceratherium": "Pa ra xê ra thê ri um",
+  "Smilodon": "Smai lô đôn",
+  "Titanoboa": "Ti ta nô bô a",
+  "Pteranodon": "Tê ra nô đôn",
+  "Quetzalcoatlus": "Két xan cô át lút",
+  "Archaeopteryx": "Ác kê óp tê rích",
+  "Spinosaurus": "Xờ pai nô xo rút",
+  "Ophthalmosaurus": "Óp tan mô xo rút",
+  "Elasmosaurus": "Ê lát mô xo rút",
+  "Archelon": "Ác kê lông",
+  "Mosasaurus": "Mô xa xo rút"
+ },
+ "cho_phep": [
+  "woa",
+  "ok",
+  "bai",
+  "tatu"
+ ],
+ "chu_cai": {
+  "A": "a",
+  "B": "bê",
+  "C": "xê"
+ }
+}

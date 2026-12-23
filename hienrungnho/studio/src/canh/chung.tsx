@@ -94,7 +94,8 @@ export const KetChung: React.FC<SceneProps> = ({lines, sc, tl}) => {
     <Sky c={['#FFE3B3', '#F7B98A', '#E88B78']} />
     <Cloud x={100} y={380} s={1} speed={0.5} /><Cloud x={700} y={300} s={0.7} speed={0.35} />
     <Fireflies n={20} seed="kt" area={[0, 300, 1080, 1500]} color="#FFFFFF" size={0.6} />
-    <div style={{position: 'absolute', left: 540, top: 620, transform: `translate(-50%,-50%) scale(${s1}) rotate(${Math.sin(f / 25) * 2}deg)`}}>
+    <div style={{position: 'absolute', left: 540, top: 620, transform: `translate(-50%,-50%) scale(${s1 * (1 + Math.sin(f / 9) * .025)}) rotate(${Math.sin(f / 25) * 2}deg)`}}>
+      {[0, 1].map(k => { const t = ((f + k * 22) % 44) / 44; return <div key={k} style={{position: 'absolute', inset: -t * 70, borderRadius: '50%', border: '6px solid #FFF6DF', opacity: (1 - t) * .7}} />; })}
       <Img src={staticFile('logo.png')} style={{width: 420, height: 420, borderRadius: '50%', boxShadow: '0 16px 0 rgba(0,0,0,.18)'}} />
     </div>
     <div style={{position: 'absolute', left: 90, top: 900, width: 900, transform: `scale(${s2})`, background: '#FFFBF2', borderRadius: 40, padding: '34px 40px',

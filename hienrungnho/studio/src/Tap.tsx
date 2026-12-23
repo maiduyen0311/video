@@ -4,9 +4,10 @@ import {ip, EIO, FONT, outline, Watermark, Vignette, Paper} from './kit';
 import {Timeline, Line, SceneProps} from './types';
 import {CANH as TAP03} from './canh/dem-cup-dien';
 import {CANH as TAP02} from './canh/trua-he';
+import {CANH as TAP01} from './canh/ve-hien';
 import './fonts';
 
-const BO_CANH: Record<string, Record<string, React.FC<SceneProps>>> = {tap02: TAP02, tap03: TAP03};
+const BO_CANH: Record<string, Record<string, React.FC<SceneProps>>> = {tap01: TAP01, tap02: TAP02, tap03: TAP03};
 const OV = 14;   // số khung chồng lên nhau khi chuyển cảnh
 const KIEU = ['iris', 'slide', 'wipe', 'zoom', 'fade', 'slideUp'] as const;
 
@@ -24,21 +25,23 @@ const Vao: React.FC<{kieu: string; children: React.ReactNode}> = ({kieu, childre
 };
 
 /** Phụ đề: chia cụm ≤ 6 chữ, cụm nảy vào, chữ đang đọc sáng vàng. */
+/** Màu chữ đang đọc theo người nói (không ghi ai = giọng kể). */
+const MAU_AI: Record<string, string> = {me: '#FFE27A', ba: '#A9E5B4', do: '#9AD8FF', xu: '#FFB3D1'};
 const chunks = (lines: Line[]) => {
-  const out: {words: Line['words']; s: number; e: number}[] = [];
+  const out: {words: Line['words']; s: number; e: number; ai?: string}[] = [];
   for (const L of lines) {
     let cur: Line['words'] = [];
     L.words.forEach((w, i) => {
       cur.push(w);
       const end = /[,.:!?…]$/.test(w.w) && cur.length >= 2;
-      if (cur.length >= 6 || end || i === L.words.length - 1) { out.push({words: cur, s: cur[0].s, e: cur[cur.length - 1].e}); cur = []; }
+      if (cur.length >= 6 || end || i === L.words.length - 1) { out.push({words: cur, s: cur[0].s, e: cur[cur.length - 1].e, ai: L.ai}); cur = []; }
     });
   }
   out.forEach((c, i) => { const nx = out[i + 1]; c.e = nx ? Math.min(nx.s, c.e + 12) : c.e + 12; });
   return out;
 };
 
-const PhuDe: React.FC<{lines: Line[]}> = ({lines}) => {
+const PhuDe: React.FC<{lines: Line[]; em?: boolean}> = ({lines, em}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const cs = React.useMemo(() => chunks(lines), [lines]);
   const c = cs.find(c => f >= c.s - 2 && f < c.e);
@@ -48,11 +51,21 @@ const PhuDe: React.FC<{lines: Line[]}> = ({lines}) => {
     <span style={{fontFamily: FONT.tieuDe, fontWeight: 800, fontSize: 74, lineHeight: 1.18}}>
       {c.words.map((w, i) => {
         const on = f >= w.s - 1, now = f >= w.s - 1 && f < w.e;
-        return <span key={i} style={{color: now ? '#FFE27A' : '#FFFFFF', opacity: on ? 1 : 0.55, display: 'inline-block', marginRight: 16,
-          transform: now ? 'translateY(-6px) scale(1.06)' : undefined, ...outline('#2B1D14', 12)}}>{w.w}</span>;
+        return <span key={i} style={{color: em ? (on ? '#FFE3A3' : '#FFFFFF') : now ? MAU_AI[c.ai ?? 'me'] : '#FFFFFF', opacity: em ? 1 : on ? 1 : 0.55, display: 'inline-block', marginRight: 16,
+          transform: now && !em ? 'translateY(-6px) scale(1.06)' : undefined, ...outline('#2B1D14', em ? 7 : 12), textShadow: em ? '0 4px 14px rgba(30,15,10,.55)' : undefined}}>{w.w}</span>;
       })}
     </span>
   </div>;
+};
+
+/** Lớp màu giấy ấm + hạt phim nhẹ phủ suốt tập: mọi bối cảnh như cùng một cuốn nhật ký. */
+const NhatKy: React.FC = () => {
+  const f = useCurrentFrame(); const k = Math.floor(f / 3);
+  return <>
+    <AbsoluteFill style={{background: '#E8A862', opacity: .2, mixBlendMode: 'soft-light'}} />
+    <AbsoluteFill style={{background: '#6B4A2E', opacity: .1, mixBlendMode: 'color'}} />
+    <AbsoluteFill style={{backgroundImage: `url(${staticFile('hat_phim.png')})`, backgroundPosition: `${(k * 197) % 512}px ${(k * 311) % 512}px`, opacity: .16, mixBlendMode: 'overlay'}} />
+  </>;
 };
 
 export const Tap: React.FC<{id: string; tl: Timeline | null}> = ({tl}) => {
@@ -65,10 +78,14 @@ export const Tap: React.FC<{id: string; tl: Timeline | null}> = ({tl}) => {
   tl.scenes.forEach(sc => sc.lines.forEach((l, li) => {
     speech.push([fr(l.start), fr(l.end)]);
     const skip = (sc.trich && li === (sc.qline ?? 1)) || sc.canh === 'KetKenh';
-    if (!skip) capLines.push({text: l.text, s: fr(l.start), e: fr(l.end), words: l.words.map(w => ({w: w.w, s: fr(w.s), e: fr(w.e)}))});
+    if (!skip) capLines.push({ai: l.ai, text: l.text, s: fr(l.start), e: fr(l.end), words: l.words.map(w => ({w: w.w, s: fr(w.s), e: fr(w.e)}))});
   }));
   const nhacVol = (f: number) => {
     const talking = speech.some(([a, b]) => f >= a - 6 && f <= b + 10);
+    if (tl.nhac === 'nhac_hien') {     // lên xuống từ từ nửa giây, không nhảy bậc
+      const xa = Math.min(...speech.map(([a, b]) => f < a ? a - f : f > b ? f - b : 0));
+      const k = Math.min(1, Math.max(0, (xa - 4) / 16)); return 0.18 + 0.26 * k * k * (3 - 2 * k);
+    }
     return talking ? 0.16 : 0.3;
   };
   return <AbsoluteFill style={{background: '#000'}}>
@@ -82,10 +99,11 @@ export const Tap: React.FC<{id: string; tl: Timeline | null}> = ({tl}) => {
         {i === 0 ? body : <Vao kieu={sc.vao ?? KIEU[(i - 1) % KIEU.length]}>{body}</Vao>}
       </Sequence>;
     })}
-    <Paper op={0.05} />
+    {tl.nhac !== 'nhac_hien' && <Paper op={0.05} />}
     <Vignette op={0.35} />
     <Watermark />
-    <PhuDe lines={capLines} />
+    {tl.nhac === 'nhac_hien' && <NhatKy />}
+    <PhuDe lines={capLines} em={tl.nhac === 'nhac_hien'} />
     <Html5Audio src={staticFile(`tap/${tl.id}/giong.wav`)} />
     <Html5Audio src={staticFile(`tap/${tl.id}/nhac.wav`)} volume={nhacVol} />
   </AbsoluteFill>;

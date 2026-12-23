@@ -19,6 +19,8 @@ hienrungnho/
 | 6. Xuất | `cd studio && npx remotion render src/index.ts Tap "../Tap XX - Ten.mp4" --props="{\"id\":\"tapXX\"}" --crf=18` | video 1080×1920 |
 
 - **Giọng:** đổi `"giong"` trong file JSON. `ref` là file mẫu trong `giong/`, `cach_noi` là nhịp đọc mượn từ giọng mẫu (Thục Đoan = kể chuyện giọng Nam). Câu nào đọc chưa hay thì sửa chữ (thêm dấu phẩy, "..." để ngừng), chạy lại bước 2: chỉ câu đã sửa được đọc lại.
+- **Nhiều giọng (Mùa 1 "Cánh cửa Hiên"):** mẫu `me_ref.wav`, `ba_ref.wav`, `do_ref.wav`, `xu_ref.wav` trong `giong/`, xem `kich-ban/tap01-ve-ngoi-truoc-hien.json`. Câu của ai thì ghi `{"ai": "xu", "c": "..."}`; câu để trơn là giọng mẹ. Kịch bản 10 tập: `kich-ban/canh-cua-hien-10-tap.md`.
+- **Máy ASUS:** thay python ở bước 2, 3 bằng `../.venv-vieneu/Scripts/python.exe`.
 - **Ngắt nghỉ:** mỗi cảnh có thể thêm `"nghi": 0.9` (giây nghỉ sau cảnh) cho chỗ cần lắng lại.
 - **Tiếp thị:** trường `"tiep_thi"` hiện nhãn sản phẩm ở cảnh cuối; xóa trường đó thì không hiện.
 - **Logo/banner:** `cd studio && npx remotion still src/index.ts Logo ../nhan-dien/logo.png` (hoặc `LogoKhongChu`, `Banner`).

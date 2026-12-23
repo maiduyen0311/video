@@ -1,0 +1,111 @@
+{
+ "id": "tap01",
+ "so": 1,
+ "ten": "Về ngồi trước hiên",
+ "nam": 1992,
+ "giong": {
+  "me": {
+   "ref": "me_ref.wav",
+   "temp": 0.7
+  }
+ },
+ "nhac": "nhac_hien",
+ "canh": [
+  {
+   "canh": "DocSach",
+   "sach": "Saint-Exupéry · Hoàng tử bé",
+   "qline": 0,
+   "trich": "Tất cả người lớn đều đã từng là trẻ con, nhưng ít ai trong số họ còn nhớ điều đó.",
+   "loi": [
+    "Tất cả người lớn đều đã từng là trẻ con, nhưng ít ai trong số họ, còn nhớ điều đó."
+   ],
+   "nghi": 3.6
+  },
+  {
+   "canh": "HienNha",
+   "vao": "fade",
+   "loi": [
+    "Ba giờ chiều. Nắng nằm dài trên thềm nhà."
+   ],
+   "nghi": 0.7
+  },
+  {
+   "canh": "NhinQuanh",
+   "vao": "fade",
+   "loi": [
+    "Mẹ ngồi nhặt rau.",
+    "Ba ngồi uống trà, trên cái chõng tre.",
+    "Bầy gà con lon ton đi ngang sân."
+   ],
+   "nghi": 0.5
+  },
+  {
+   "canh": "BaGoi",
+   "vao": "fade",
+   "loi": [
+    "Thấy hai đứa, ba kêu lại, ngồi xuống đây cho mát."
+   ],
+   "nghi": 0.4
+  },
+  {
+   "canh": "NgoiThoi",
+   "vao": "fade",
+   "loi": [
+    "Mình hỏi anh Hai, ngồi đây làm gì?",
+    "Anh Hai nói, thì... ngồi thôi."
+   ],
+   "nghi": 1.8
+  },
+  {
+   "canh": "TrichThachLam",
+   "vao": "fade",
+   "sach": "Thạch Lam · Hai đứa trẻ",
+   "qline": 0,
+   "trich": "Chiều, chiều rồi. Một chiều êm ả như ru...",
+   "loi": [
+    "Chiều, chiều rồi. Một chiều êm ả như ru..."
+   ],
+   "nghi": 0.6,
+   "cum": [
+    3
+   ]
+  },
+  {
+   "canh": "LanCuoi",
+   "vao": "fade",
+   "loi": [
+    "Buổi chiều đó hóa ra là lần cuối."
+   ],
+   "nghi": 1.5
+  },
+  {
+   "canh": "HoaRa",
+   "vao": "fade",
+   "loi": [
+    "Hồi nhỏ, mình chỉ mong mau lớn, để được đi thật xa.",
+    "Đi xa rồi mới biết, nơi mình muốn tới nhất, là chỗ mình đã từng ngồi."
+   ],
+   "nghi": 3.0
+  },
+  {
+   "canh": "BanCong",
+   "vao": "fade",
+   "loi": [
+    "Không có hiên, thì mình kê hai cái ghế ra ban công, rồi gọi anh Hai qua chơi.",
+    "Tối nay bạn thử nha. Mười lăm phút, không điện thoại.",
+    "Tuổi thơ đâu có mất.",
+    "Nó vẫn ngồi đó, đợi mình ghé lại."
+   ],
+   "nghi": 1.6
+  },
+  {
+   "canh": "KetKenh",
+   "vao": "fade",
+   "hoi": "Bạn nhớ buổi chiều nào nhất?",
+   "loi": [
+    "Còn bạn, bạn nhớ buổi chiều nào nhất?"
+   ],
+   "nghi": 0.2
+  }
+ ]
+}

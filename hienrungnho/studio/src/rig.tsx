@@ -18,8 +18,8 @@ type Look = {kid: boolean; top: string; top2?: string; bottom: string; shoe: str
 const LOOK: Record<Who, Look> = {
   do: {kid: true, top: '#9DA3A9', bottom: '#3D4250', shoe: '#8B7F70', sock: '#FFFFFF', hair: HAIR},
   xu: {kid: true, top: '#2F5DA8', top2: '#E9488C', bottom: '#2F5DA8', shoe: '#A0623C', sock: '#FFFFFF', dress: true, hair: HAIR},
-  ma: {kid: false, top: '#D9558C', bottom: '#2A2530', shoe: '#7A4E2B', longTop: true, hair: HAIR},
-  ba: {kid: false, top: '#7DB3D9', bottom: '#8A7458', shoe: '#4A3A2E', hair: HAIR},
+  ma: {kid: false, top: '#D99AC0', bottom: '#26252B', shoe: '#8A5A34', longTop: true, hair: HAIR},
+  ba: {kid: false, top: '#4B5A78', bottom: '#26262B', shoe: '#3A3A40', hair: HAIR},
   ngoai: {kid: false, top: '#8E6E5A', bottom: '#2A2530', shoe: '#5A3A22', longTop: true, hair: '#B9B4AE'},
 };
 
@@ -159,7 +159,7 @@ const Body: React.FC<{who: Who; w: number; h: number}> = ({who, w, h}) => {
   return <g>
     <rect x={-w / 2} y={-h} width={w} height={h + 8} rx={w * 0.22} fill={L.top} />
     {who === 'do' && <><rect x={w * 0.08} y={-h * 0.72} width={w * 0.26} height={h * 0.24} rx={4} fill="#868C92" /><rect x={-w / 2} y={-2} width={w} height={24} rx={8} fill={L.bottom} /></>}
-    {who === 'ba' && <><path d={`M${-w * 0.18},${-h} L0,${-h + 30} L${w * 0.18},${-h}`} fill="#fff" />{[0.3, 0.5, 0.7].map(k => <circle key={k} cx={0} cy={-h + h * k} r={4} fill="#fff" />)}</>}
+    {who === 'ba' && <g>{/* khăn vắt cổ */}<path d={`M${-w * 0.46},${-h + 6} Q0,${-h + 38} ${w * 0.46},${-h + 6} L${w * 0.4},${-h - 8} Q0,${-h + 18} ${-w * 0.4},${-h - 8}Z`} fill="#F1E8D2" stroke="#D8CBAE" strokeWidth={3} /><rect x={-w * 0.4} y={-h + 4} width={w * 0.16} height={h * 0.42} rx={6} fill="#F1E8D2" stroke="#D8CBAE" strokeWidth={3} /></g>}
   </g>;
 };
 
@@ -182,14 +182,14 @@ export const Rig: React.FC<RigProps> = ({who, x, y, s = 1, flip, act = 'idle', t
   const hand = (h: Hold) => <g><circle r={d.armW * 0.62} fill={SKIN} /><Item hold={h} /></g>;
   const sleeve = L.dress ? '#2F5DA8' : L.top;
   const legC1 = L.dress ? SKIN : L.bottom;
-  const shortsSplit = who === 'do' ? d.legU * 0.7 : undefined;
+  const shortsSplit = who === 'do' ? d.legU * 0.7 : who === 'ba' ? d.legU * 0.85 : who === 'ma' ? d.legU + d.legL * 0.75 : undefined;
   const lyingT = p.lie ? `translate(${0},${-d.torW * 0.42}) rotate(-90)` : '';
   const sitDy = p.sit ? (p.floor ? legLen - d.legW * 0.6 : d.legU * 0.95) : 0;
   const filt = tint ? `brightness(${1 - tint * 0.5}) saturate(${1 - tint * 0.3})` : undefined;
   const legs = (side: 'L' | 'R') => {
     const a1 = side === 'L' ? p.hipL : p.hipR, a2 = side === 'L' ? p.kneeL : p.kneeR;
     return <Limb x={(side === 'L' ? -1 : 1) * hipX * (p.sit ? 0.4 : 1)} y={hipY} a1={a1} a2={a2} l1={d.legU} l2={d.legL} w={d.legW}
-      c1={who === 'do' ? L.bottom : legC1} c2={who === 'do' ? SKIN : (L.kid ? SKIN : L.bottom)} split={shortsSplit} end={foot(L.shoe)} />;
+      c1={who === 'do' || who === 'ba' || who === 'ma' ? L.bottom : legC1} c2={who === 'do' || who === 'ba' || who === 'ma' ? SKIN : (L.kid ? SKIN : L.bottom)} split={shortsSplit} end={foot(L.shoe)} />;
   };
   const arm = (side: 'L' | 'R') => {
     const a1 = side === 'L' ? p.shL : p.shR, a2 = side === 'L' ? p.elL : p.elR;

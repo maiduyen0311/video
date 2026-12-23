@@ -1,0 +1,29 @@
+{
+  "id": "tap02",
+  "so": 2,
+  "ten": "Trưa hè trốn ngủ",
+  "giong": {"ref": "me_ref_c.wav", "cach_noi": "Thục Đoan", "temp": 0.7},
+  "nhac": "nhac_ngay",
+  "tiep_thi": "Gối ngủ trưa văn phòng · link ở bình luận",
+  "canh": [
+    {"canh": "KeThu", "loi": ["Hồi nhỏ, kẻ thù lớn nhất của tụi mình...", "là giấc ngủ trưa."]},
+    {"canh": "MaRu", "loi": ["Trưa hè nắng chang chang. Má trải chiếu, nằm kế bên, vừa quạt, vừa ru."]},
+    {"canh": "CaDao", "sach": "Ca dao Nam Bộ", "qline": 0, "trich": "Ầu ơ… Ví dầu cầu ván đóng đinh, cầu tre lắt lẻo gập ghềnh khó đi.",
+     "loi": ["Ầu ơ... Ví dầu cầu ván đóng đinh, cầu tre lắt lẻo, gập ghềnh khó đi."], "nghi": 0.7},
+    {"canh": "MaNgu", "loi": ["Ru một hồi... má ngủ trước."], "nghi": 0.6},
+    {"canh": "TronRa", "loi": ["Vậy là rón rén, nhón từng bước, mở cửa thiệt nhẹ...", "trốn ra đồng!"]},
+    {"canh": "NgoaiDong", "loi": ["Thằng Đô thả diều. Con Xu bắn bi.", "Rồi cả đám rượt chuồn chuồn, tới đỏ cả mặt."]},
+    {"canh": "BiLa", "loi": ["Chiều về, bị la một trận nhớ đời."]},
+    {"canh": "TrongMung", "loi": ["Mà tối nằm trong mùng, nhớ lại, vẫn cười khúc khích."], "nghi": 0.9},
+    {"canh": "VanPhong", "loi": ["Giờ lớn rồi, trưa nào cũng ăn vội bên bàn làm việc.", "Chợp mắt được mười lăm phút... là thấy như trúng số."], "nghi": 0.9},
+    {"canh": "TrichHTB", "sach": "Saint-Exupéry · Hoàng tử bé", "qline": 1,
+     "trich": "Tất cả người lớn đều đã từng là trẻ con, nhưng ít ai trong số họ còn nhớ điều đó.",
+     "loi": ["Trong Hoàng tử bé có câu:", "Tất cả người lớn đều đã từng là trẻ con, nhưng ít ai trong số họ, còn nhớ điều đó."], "nghi": 0.8},
+    {"canh": "TrichKaramazov", "sach": "Dostoevsky · Anh em nhà Karamazov", "qline": 1,
+     "trich": "Nếu trong tim chỉ còn giữ lại một kỷ niệm đẹp, thì một ngày nào đó, kỷ niệm ấy có thể cứu lấy chúng ta.",
+     "loi": ["Còn Dostoevsky thì tin rằng:", "Nếu trong tim chỉ còn giữ lại một kỷ niệm đẹp, thì một ngày nào đó, kỷ niệm ấy có thể cứu lấy chúng ta."], "nghi": 0.9},
+    {"canh": "VongTrua", "loi": ["Vậy nên trưa nay, cho mình nghỉ một chút nha.", "Gác điện thoại, nhắm mắt lại. Mười lăm phút thôi."]},
+    {"canh": "GiacMo", "loi": ["Biết đâu trong giấc mơ, đứa nhỏ trốn ngủ năm nào...", "vẫn đang đợi bạn ngoài đồng."], "nghi": 1.0},
+    {"canh": "KetKenh", "hoi": "Hồi nhỏ, bạn trốn ngủ trưa đi đâu?", "loi": ["Hồi nhỏ, bạn trốn ngủ trưa đi đâu? Kể Hiên Rừng Nhỏ nghe với nha."], "nghi": 1.6}
+  ]
+}

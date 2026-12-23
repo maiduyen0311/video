@@ -1,0 +1,25 @@
+{
+  "id": "tap03",
+  "so": 3,
+  "ten": "Đêm cúp điện",
+  "giong": {"ref": "me_ref_c.wav", "cach_noi": "Thục Đoan", "temp": 0.7},
+  "nhac": "nhac_dem",
+  "tiep_thi": "Đèn ngủ ánh vàng như đèn dầu ngày xưa · link ở bình luận",
+  "canh": [
+    {"canh": "TiviTat", "loi": ["Hồi nhỏ, có một thứ mà tụi mình mong còn hơn Tết...", "đó là cúp điện."]},
+    {"canh": "CupDien", "loi": ["Đang coi phim tới khúc gay cấn, cái tivi phụt tắt.", "Cả xóm đồng thanh: Ủa... cúp điện rồi!"]},
+    {"canh": "DenDau", "loi": ["Má lục tủ kiếm cây đèn dầu.", "Ba khiêng cái chõng tre ra ngoài hiên."]},
+    {"canh": "HienDem", "loi": ["Nhà nào nhà nấy kéo ra ngõ, ngồi quạt, nói chuyện rôm rả."]},
+    {"canh": "ChuyenMa", "loi": ["Bà ngoại phe phẩy cây quạt mo, kể chuyện ma.", "Tụi nhỏ vừa sợ, vừa ráng ngồi nghe cho hết."]},
+    {"canh": "DomDom", "loi": ["Thằng Đô thì đi bắt đom đóm, bỏ vô chai làm đèn."]},
+    {"canh": "DemSao", "loi": ["Con Xu ngồi trên chõng đếm sao. Đếm hoài, đếm hoài... mà hổng hết."], "nghi": 0.9},
+    {"canh": "TrichSach", "sach": "Thạch Lam · Hai đứa trẻ",
+     "loi": ["Nhà văn Thạch Lam từng viết trong Hai đứa trẻ:", "Chừng ấy người trong bóng tối, mong đợi một cái gì tươi sáng, cho sự sống nghèo khổ hằng ngày của họ."],
+     "trich": "Chừng ấy người trong bóng tối mong đợi một cái gì tươi sáng cho sự sống nghèo khổ hằng ngày của họ.", "nghi": 0.9},
+    {"canh": "TuoiSang", "loi": ["Hồi đó mình đâu có biết...", "cái tươi sáng ấy, chính là những đêm ngồi sát bên nhau như vậy."], "nghi": 0.9},
+    {"canh": "ThanhPho", "loi": ["Giờ lớn rồi, điện hổng còn cúp nữa. Nhà nào cũng sáng trưng.", "Mà mỗi người một cái điện thoại, ngồi gần, mà thấy xa."], "nghi": 0.8},
+    {"canh": "TatDen", "loi": ["Vậy nên tối nay, thử làm một chuyện nhỏ thôi.", "Tắt đèn, cất điện thoại, ra hiên ngồi với ba má mười lăm phút.", "Kể nhau nghe một chuyện hồi xưa."]},
+    {"canh": "BauTroiSao", "loi": ["Biết đâu, mình lại thấy trên trời...", "vẫn còn nguyên những ngôi sao của năm mười tuổi."], "nghi": 1.0},
+    {"canh": "KetKenh", "loi": ["Hồi nhỏ, nhà bạn cúp điện thì làm gì? Kể cho Hiên Rừng Nhỏ nghe với nha."], "nghi": 1.6}
+  ]
+}

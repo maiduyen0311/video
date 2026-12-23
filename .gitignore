@@ -1,29 +1,30 @@
-# Đưa lên git: kế hoạch, kịch bản, code, hình nhân vật, bộ nhớ đệm giọng đọc, video thành phẩm (LFS).
-# Để lại trên máy: thứ dựng lại được hoặc quá nặng.
+# ===== Không đưa lên (kho công khai): giọng thật của gia đình =====
+/Voice/
+/Voice.zip
+/hienrungnho/giong/*.wav
+/hienrungnho/giong/*.mp3
+/hienrungnho/giong/cache/
+/hienrungnho/giong/thu/
+/@khamphavui88/cong-cu/giong/
+/@khamphavui88/thu-giong/
 
-# file tạm / log
+# ===== Thư viện, bản dựng tạm =====
+node_modules/
 __pycache__/
-*.pyc
 *.log
-*.err
-*.out
-cong-cu/hoat_hinh/ts.txt
-cong-cu/hoat_hinh/sheet.png
-cong-cu/hoat_hinh/animals*.png
-cong-cu/hoat_hinh/scenes.png
+/hienrungnho/_thu/
+/hienrungnho/studio/out/
+/hienrungnho/studio/public/tap/*/*.wav
+/remotion-dox/out/
+/remotion-dox/public/*/nen.mp4
+/remotion-dox/public/*/tieng.m4a
 
-# ảnh xem trước, thư mục thử, phần render tạm
-_preview/
-khunglong*thu/
+# ===== Video Hiên Rừng Nhỏ: dựng lại được từ mã nguồn (xem hienrungnho/HUONG-DAN.md) =====
+# Chỉ giữ 2 bản Tập 2 gốc vì mã nguồn của chúng không còn.
+/hienrungnho/*.mp4
+!/hienrungnho/Tap 2 - Trua he tron ngu.mp4
+!/hienrungnho/Tap 2 Trua he tron ngu - v3.mp4
 
-# âm thanh dựng lại được từ cong-cu/cache (chạy lại tts)
-*/audio/*.wav
-*/audio/*.mp3
-
-# ảnh / video tải từ web cho Tập 1 cũ (tải lại bằng cong-cu/tim_anh*.py, tim_video.py), quá nặng
-cong-cu/img/
-cong-cu/vid/
-
-# video Tập 1 "sinh vật" + shorts: quá nặng cho hạn mức LFS miễn phí
-tap01/*.mp4
-tap01/shorts/*.mp4
+# Bộ nhớ đệm giọng đọc (có giọng bé nhân bản) và video khủng long mới (vượt hạn mức LFS)
+/@khamphavui88/cong-cu/cache/
+/@khamphavui88/khunglong05/*.mp4

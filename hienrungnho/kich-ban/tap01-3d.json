@@ -1,0 +1,54 @@
+{
+ "id": "tap01_3d",
+ "so": 1,
+ "ten": "Về ngồi trước hiên",
+ "giong": {
+  "ref": "me_ref_c.wav",
+  "cach_noi": "Thục Đoan",
+  "temp": 0.75
+ },
+ "nhac": "nhac_hien",
+ "canh": [
+  {
+   "canh": "C1",
+   "loi": [
+    "Tất cả người lớn đều đã từng là trẻ con, nhưng ít ai trong số họ, còn nhớ điều đó.",
+    "Hóa ra, nơi khó quay về nhất, không phải là một vùng đất xa xôi...",
+    "mà là một buổi chiều bình yên, của những năm tháng cũ."
+   ]
+  },
+  {
+   "canh": "C2",
+   "loi": [
+    "Cầm tấm hình cũ trên tay, tôi bất giác mỉm cười.",
+    "Hóa ra ngày đó chẳng có gì trong tay, vậy mà mình lại vui đến thế."
+   ]
+  },
+  {
+   "canh": "C3",
+   "loi": [
+    "Khoảng sân đất năm ấy, đượm màu nắng chiều và lá vàng rơi.",
+    "Ba thong thả nhấp chén trà trên chõng tre.",
+    "Mẹ lặng lẽ nhặt rau, dưới vành nón lá cũ.",
+    "Giữa khung trời bình dị đó, hai anh em nắm tay nhau cười vang...",
+    "vô tư, như thể ngày mai chẳng bao giờ có âu lo."
+   ]
+  },
+  {
+   "canh": "C4",
+   "loi": [
+    "Không có hiên, thì mình kê hai cái ghế ra ban công, rồi gọi anh Hai qua chơi.",
+    "Tối nay bạn thử nha. Mười lăm phút, không điện thoại.",
+    "Tuổi thơ đâu có mất.",
+    "Nó vẫn ngồi đó, đợi mình ghé lại."
+   ]
+  },
+  {
+   "canh": "Ket",
+   "loi": [
+    "Chúc bạn luôn giữ được, một hiên nhà bình yên trong tim.",
+    "Ký ức tuổi thơ đẹp nhất của bạn, là gì?"
+   ]
+  }
+ ]
+}

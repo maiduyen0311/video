@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, Still, staticFile} from 'remotion';
 import {BAI_DANG} from './BaiDang';
 import {Tap} from './Tap';
+import {Tap3D, DAI_3D} from './Tap3D';
 import {Logo, Banner} from './NhanDien';
 import {Timeline} from './types';
 import {ThuRig} from './ThuRig';
@@ -14,6 +15,9 @@ export const Root: React.FC = () => <>
       const tl: Timeline = await (await fetch(staticFile(`tap/${props.id}/timeline.json`))).json();
       return {fps: tl.fps, durationInFrames: Math.ceil(tl.total * tl.fps), props: {...props, tl}};
     }} />
+  <Composition id="Tap01-3D" component={Tap3D} width={1080} height={1920} fps={30} durationInFrames={DAI_3D}
+    defaultProps={{tl: null as Timeline | null}}
+    calculateMetadata={async ({props}) => ({props: {...props, tl: await (await fetch(staticFile('tap/tap01_3d/timeline.json'))).json()}})} />
   <Composition id="ThuRig" component={ThuRig} width={1080} height={1920} fps={30} durationInFrames={150} />
   <Composition id="ThuCanh" component={ThuCanh} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Still id="Logo" component={Logo} width={1080} height={1080} defaultProps={{chu: true}} />

@@ -20,6 +20,8 @@ hienrungnho/
 
 - **Giọng:** đổi `"giong"` trong file JSON. `ref` là file mẫu trong `giong/`, `cach_noi` là nhịp đọc mượn từ giọng mẫu (Thục Đoan = kể chuyện giọng Nam). Câu nào đọc chưa hay thì sửa chữ (thêm dấu phẩy, "..." để ngừng), chạy lại bước 2: chỉ câu đã sửa được đọc lại.
 - **Nhiều giọng (Mùa 1 "Cánh cửa Hiên"):** mẫu `me_ref.wav`, `ba_ref.wav`, `do_ref.wav`, `xu_ref.wav` trong `giong/`, xem `kich-ban/tap01-ve-ngoi-truoc-hien.json`. Câu của ai thì ghi `{"ai": "xu", "c": "..."}`; câu để trơn là giọng mẹ. Kịch bản 10 tập: `kich-ban/canh-cua-hien-10-tap.md`.
+- **Nền tranh 2.5D (Tập 1):** tranh `nhân vật/canh nha xua- *.png` được tách lớp bằng `python cong-cu/tach_lop_nen.py` ra `studio/public/nen/<buổi>/l0..l3.webp` (đường cắt dùng chung cho 3 tranh cùng bố cục; xem đường cắt ở `_thu/tach_lop_*.jpg`). Máy quay, nhân vật bước đi, màu phim xưa: `studio/src/canh/khong-gian.tsx`.
+- **Bản 3D (Tập 1):** chỉ dùng 4 clip 3D `studio/public/tap/tap01_3d/canh1..4.mp4`; lời đọc trong `kich-ban/tap01-3d.json` (tạo giọng như bước 2), câu nào đặt ở giây nào sửa trong `CAU`, cú máy cắt từ clip nào sửa trong `CANH` ở `studio/src/Tap3D.tsx`. Nhạc + mưa: `D:/DuyenNguyen/venv-tts/Scripts/python.exe cong-cu/tao_nhac_3d.py studio/public/tap/tap01_3d 76`. Xuất: `cd studio && npx remotion render src/index.ts Tap01-3D "../Tap 1 - Ve ngoi truoc hien (3D).mp4" --crf=18`.
 - **Máy ASUS:** thay python ở bước 2, 3 bằng `../.venv-vieneu/Scripts/python.exe`.
 - **Ngắt nghỉ:** mỗi cảnh có thể thêm `"nghi": 0.9` (giây nghỉ sau cảnh) cho chỗ cần lắng lại.
 - **Tiếp thị:** trường `"tiep_thi"` hiện nhãn sản phẩm ở cảnh cuối; xóa trường đó thì không hiện.

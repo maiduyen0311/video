@@ -41,7 +41,7 @@ const chunks = (lines: Line[]) => {
   return out;
 };
 
-const PhuDe: React.FC<{lines: Line[]; em?: boolean}> = ({lines, em}) => {
+export const PhuDe: React.FC<{lines: Line[]; em?: boolean}> = ({lines, em}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const cs = React.useMemo(() => chunks(lines), [lines]);
   const c = cs.find(c => f >= c.s - 2 && f < c.e);
@@ -59,19 +59,20 @@ const PhuDe: React.FC<{lines: Line[]; em?: boolean}> = ({lines, em}) => {
 };
 
 /** Lớp màu giấy ấm + hạt phim nhẹ phủ suốt tập: mọi bối cảnh như cùng một cuốn nhật ký. */
-const NhatKy: React.FC = () => {
+export const NhatKy: React.FC = () => {
   const f = useCurrentFrame(); const k = Math.floor(f / 3);
   return <>
-    <AbsoluteFill style={{background: '#E8A862', opacity: .2, mixBlendMode: 'soft-light'}} />
-    <AbsoluteFill style={{background: '#6B4A2E', opacity: .1, mixBlendMode: 'color'}} />
+    {/* chỉ ấm nhẹ; cảnh quá khứ tự có màu phim xưa (canh/khong-gian.tsx), cảnh hiện tại giữ màu tươi */}
+    <AbsoluteFill style={{background: '#E8A862', opacity: .08, mixBlendMode: 'soft-light'}} />
     <AbsoluteFill style={{backgroundImage: `url(${staticFile('hat_phim.png')})`, backgroundPosition: `${(k * 197) % 512}px ${(k * 311) % 512}px`, opacity: .16, mixBlendMode: 'overlay'}} />
   </>;
 };
 
-export const Tap: React.FC<{id: string; tl: Timeline | null}> = ({tl}) => {
+/** ban: bộ cảnh khác cho cùng giọng đọc, vd "3d" → BO_CANH["tap01_3d"]. */
+export const Tap: React.FC<{id: string; tl: Timeline | null; ban?: string}> = ({tl, ban}) => {
   const {fps} = useVideoConfig();
   if (!tl) return null;
-  const bo = BO_CANH[tl.id];
+  const bo = BO_CANH[ban ? `${tl.id}_${ban}` : tl.id];
   const fr = (s: number) => Math.round(s * fps);
   const capLines: Line[] = [];
   const speech: [number, number][] = [];

@@ -12,6 +12,7 @@ node_modules/
 __pycache__/
 *.log
 /hienrungnho/_thu/
+/hienrungnho/nhac/*.flac
 /hienrungnho/studio/out/
 /hienrungnho/studio/public/tap/*/*.wav
 /remotion-dox/out/
@@ -27,6 +28,8 @@ __pycache__/
 /hienrungnho/Tap */*.mp4
 /hienrungnho/Tap */canh/*.mp4
 !/hienrungnho/Tap */canh/canh *.mp4
+/hienrungnho/Tập */*.mp4
+!/hienrungnho/Tập */canh *.mp4
 
 # Bộ nhớ đệm giọng đọc (có giọng bé nhân bản) và video khủng long mới (vượt hạn mức LFS)
 /@khamphavui88/cong-cu/cache/

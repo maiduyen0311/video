@@ -3,6 +3,8 @@ name: hien-rung-nho-video
 description: Dùng khi làm tập video mới cho trang Hiên Rừng Nhỏ (chuyện Đô Xu, ký ức tuổi thơ). Hướng dẫn từng bước từ chọn chủ đề, kịch bản, prompt Google Flow đến lời kể, nhạc, dựng và đăng.
 ---
 
+> **Bản cũ (hoạt hình 2D).** Quy trình đang dùng: `.claude/skills/hien-rung-nho-video/SKILL.md`.
+
 # Làm một tập video Hiên Rừng Nhỏ, từng bước
 
 Làm lần lượt từ Bước 1 đến Bước 9. Mỗi bước ghi rõ: **Làm gì**, **Gửi gì cho chủ trang**, **Xong khi nào**. Trả lời bằng tiếng Việt, xưng "tôi", gọi "bạn". Mỗi lần nhắn chỉ nói đúng việc của bước hiện tại và việc tiếp theo chủ trang cần làm.

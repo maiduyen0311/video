@@ -1,6 +1,8 @@
 # ===== Không đưa lên: mẫu giọng đã cắt và bộ nhớ đệm giọng (bản ghi gốc ở voice/ thì có đưa lên, chủ kho đồng ý 24/12/2026) =====
 /Voice.zip
 /hienrungnho/giong/*.wav
+# Giọng Trang: chủ kho đồng ý đưa lên 25/12/2026
+!/hienrungnho/giong/Trang-voice.wav
 /hienrungnho/giong/*.mp3
 /hienrungnho/giong/cache/
 /hienrungnho/giong/thu/
@@ -15,6 +17,9 @@ __pycache__/
 /hienrungnho/nhac/*.flac
 /hienrungnho/studio/out/
 /hienrungnho/studio/public/tap/*/*.wav
+# Tập 2: 9 câu giọng Trang và nhạc đã cắt, để dựng lại được ở máy khác
+!/hienrungnho/studio/public/tap/tap02_mua_dong/cau[0-8].wav
+!/hienrungnho/studio/public/tap/tap02_mua_dong/fur_elise.wav
 /remotion-dox/out/
 /remotion-dox/public/*/nen.mp4
 /remotion-dox/public/*/tieng.m4a

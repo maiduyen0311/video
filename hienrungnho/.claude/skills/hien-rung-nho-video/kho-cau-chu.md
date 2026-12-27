@@ -32,6 +32,10 @@
 | "Ôi tuổi thơ hạnh phúc, quãng đời không bao giờ trở lại được nữa!" (tạm dịch) | Tolstoy, Thời thơ ấu, chương XV; ru.wikisource.org | Tuổi thơ |
 | "Cuộc đời chỉ có thể hiểu được khi nhìn về phía sau, nhưng phải sống về phía trước." (bản rút gọn, tạm dịch) | Kierkegaard, Nhật ký, 1843 | Quá khứ và hiện tại |
 | "Sáng sớm, khi ngại rời giường, hãy tự nhủ: mình thức dậy để làm công việc của một con người." (tạm dịch) | Marcus Aurelius, Suy tưởng, V.1 | Cố gắng mỗi ngày |
+| "Lặng rồi cả tiếng con ve / Con ve cũng mệt vì hè nắng oi." và "Lời ru có gió mùa thu / Bàn tay mẹ quạt mẹ đưa gió về." | Trần Quốc Minh, bài thơ Mẹ (Tiếng Việt lớp 2). vietjack.com/tieng-viet-lop-2/tap-doc-me.jsp | Trưa hè, mẹ ru, mẹ quạt |
+| "Những ngày trốn học / Đuổi bướm cầu ao / Mẹ bắt được... / Chưa đánh roi nào đã khóc!" | Giang Nam, Quê hương (1960). voh.com.vn/song-dep/tho-giang-nam-532290.html, toplist.vn cũng chép giống | Trốn đi chơi, bị mẹ bắt |
+| "Tâm hồn tôi là một buổi trưa hè / Toả nắng xuống lòng sông lấp loáng" | Tế Hanh, Nhớ con sông quê hương (1956). voh.com.vn/song-dep/tho-ve-dong-song-430201.html | Trưa hè, nhớ quê |
+| "Trưa hè, trưa hè... với tôi, đó luôn là hai chữ đẹp nhất trong tiếng Anh." (tạm dịch; nguyên văn "summer afternoon") | Henry James, Edith Wharton kể lại trong A Backward Glance. gutenberg.net.au/ebooks02/0200271h.html | Trưa hè, câu mở đầu |
 
 ## Mới có một phần, tra lại nguyên văn trước khi đọc lên video
 | Câu | Tình trạng |

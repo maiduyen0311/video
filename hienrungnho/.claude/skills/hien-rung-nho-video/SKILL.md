@@ -19,6 +19,27 @@ Chủ kênh tự bấm tạo trong Flow; Claude soạn yêu cầu, kiểm clip, 
 | 6. Ghép               | Giọng, nhạc, phụ đề, xuất video        | Xem, nghe, góp ý                | Chủ kênh nói chốt                     |
 | 7. Đăng               | Tiêu đề, chú thích, hashtag            | Đăng                            |                                       |
 
+## Cách làm hiện tại (chủ kênh dặn 27/12/2026, ưu tiên hơn các phần dưới nếu khác nhau)
+
+**Mỗi tập chỉ có 3 clip Flow.** Còn lại là hình tĩnh 2D ghép vào, cho máy quay trôi chậm. Cả tập dùng một phong cách **2D vẽ tay** (clip lẫn hình) để không lệch nét; phần 3D ở Bước 4 chỉ dùng khi chủ kênh yêu cầu lại.
+- Dành 3 clip cho: hình ảnh cảm xúc nhất, một cảnh hành động ngày xưa, cảnh kết ở hiện tại. Một clip được dùng lại hai lần với cỡ khung khác nhau.
+- Vẽ hình bối cảnh trước, rồi hình có nhân vật, rồi sửa từ chính hình đó ra khung đầu của clip để căn phòng và mặt người giữ nguyên.
+- Câu mở đầu phải chạm lòng và gây tò mò ngay 3 giây đầu, giữa phim mới cho câu trả lời.
+- Tham khảo thêm `Gửi nhớ sổ kịch bản Hiên Rừng Nhỏ.docx` (mạch kể, prompt 2D) và `hien-rung-nho-video.md`.
+- Mẫu: `Tập 4 - Trua he tron ngu/` (`KICH-BAN.md`, `FLOW.md`).
+
+**Mỗi tập xuất 2 bản:**
+
+| | Reels | TikTok |
+|---|---|---|
+| Lời | Giọng Trang kể, có phụ đề | Không giọng, lời rút gọn thành chữ trên hình |
+| Nhạc | Giai điệu nhẹ, không lời, thấp hơn giọng khoảng 12 dB để lời kể nổi bật | Xuất không nhạc; chủ kênh lồng nhạc (sound) trong ứng dụng TikTok khi đăng |
+| Dài | 60–90 giây | Khoảng 45 giây |
+| Chữ | Không che mặt | Mỗi lần tối đa 2 dòng, đủ lâu để đọc; tránh khoảng 1/5 dưới cùng và mép phải vì nút của TikTok che |
+| Tên file | `<Tên tập> - Reels v1.mp4` | `<Tên tập> - TikTok v1.mp4` |
+
+Không lấy bản đã lồng nhạc trong TikTok đem đăng sang Reels.
+
 ## Bước 1. Chủ đề
 
 Mỗi đề tài cần đủ: một **đồ vật/âm thanh** gợi nhớ, một **ký ức cụ thể**, một điều **"hóa ra"** lớn lên mới hiểu, một **việc nhỏ làm được tối nay**. Thiếu "hóa ra" thì chưa đủ thành tập.
@@ -126,4 +147,4 @@ Tiêu đề dưới 10 chữ; chú thích 2 đến 3 câu, câu cuối là câu 
 Tuổi do chủ kênh chốt ngày 25/12/2026; Đô luôn hơn Xu 2 tuổi, ký ức cách hiện tại khoảng 19 năm. Hình 2D của Đô nhỏ, Xu nhỏ trông bé hơn tuổi này: giữ mặt, tóc, quần áo nhưng làm người cao hơn, tay chân dài hơn, đầu nhỏ lại. Lời nói, hành động cũng phải hợp tuổi học sinh tiểu học.
 
 Xu gọi Đô là "anh Hai". Không dùng hình thật của các bé để tạo hình hay video.
-Đã làm: "Về ngồi trước hiên" (Tập 1), "Trưa hè trốn ngủ" (Tập 2). Có bản nháp: "Đêm cúp điện".
+Đã làm: "Về ngồi trước hiên" (Tập 1), "Trưa hè trốn ngủ" (Tập 2). Đang làm: "Trưa hè trốn ngủ" bản tự sự (`Tập 4 - Trua he tron ngu/`). Có bản nháp: "Đêm cúp điện".

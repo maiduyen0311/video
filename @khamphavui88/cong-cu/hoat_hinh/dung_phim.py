@@ -623,7 +623,7 @@ class Episode:
         evs = []
         for i, S in enumerate(self.secs):
             evs += S.sfx
-            if i + 1 < len(self.secs): evs.append((S.t1 + 0.35, "warp", 0.7))
+            if i + 1 < len(self.secs) and getattr(self, "warp_sfx", True): evs.append((S.t1 + 0.35, "warp", 0.7))
         for t0, name, g in evs:
             s = bank[name]; j = int(t0 * SR)
             if 0 <= j < n:
@@ -660,9 +660,17 @@ def sfx_bank():
 
 
 # ====================================================================== render
+def make_ep(code, spec):
+    """Dàn cảnh có KIEU = "ve": dựng bằng hình vẽ tay (phim_ve.py); còn lại: nhân vật vẽ bằng code."""
+    if getattr(importlib.import_module(spec), "KIEU", "") == "ve":
+        import phim_ve
+        return phim_ve.EpisodeVe(code, spec)
+    return Episode(code, spec)
+
+
 def render_range(args):
     code, spec, f0, f1, out = args
-    ep = Episode(code, spec)
+    ep = make_ep(code, spec)
     surf = skia.Surface(W, H)
     cv = surf.getCanvas()
     cmd = [FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -680,7 +688,7 @@ def render_range(args):
 def main():
     code, spec = sys.argv[1], sys.argv[2]
     mode = sys.argv[3] if len(sys.argv) > 3 else "full"
-    ep = Episode(code, spec)
+    ep = make_ep(code, spec)
     for w in ep.warn: print("CẢNH BÁO", w)
     outdir = os.path.join(ROOT, code); pv = os.path.join(outdir, "_preview"); os.makedirs(pv, exist_ok=True)
     if mode == "preview":
@@ -730,6 +738,7 @@ def remotion_json(ep, a=0.0, b=None):
         secs.append(dict(id=S.id, title=S.title.upper() if S.id != "INTRO" else "", year=S.year or "", start=S.start - a, end=end - a))
     lines = [dict(who=l["who"], t0=l["t0"] - a, t1=l["t1"] - a, words=[[w[0] - a, w[1] - a, w[2]] for w in l["words"]])
              for l in ep.lines if l["t1"] >= a and l["t0"] <= b]
+    if not getattr(ep, "caption", True): lines = []          # dàn cảnh đặt CAPTION = False: không hiện chữ thoại
     return dict(fps=FPS, total=b - a, secs=secs, lines=lines)
 
 

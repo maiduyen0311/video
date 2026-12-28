@@ -26,11 +26,24 @@ GIONG_DIR = os.path.join(HERE, "..", "giong")
 # speed: tăng tốc (bé đọc chậm) · pitch: hạ/nâng cao độ (Đô hạ cho bớt điệu)
 # cach_noi: lấy "cách nói" (vùng miền, nhịp) từ một giọng mẫu miền Nam của VieNeu, giữ chất giọng của bé. None = của bé.
 # "khong_ma": chỉ chất giọng bé, bỏ mã mẫu (anh/chị chọn ngày 23/12/2026: nghe tự nhiên, bớt giọng Bắc)
-BE = {"A": dict(ref="do.wav", speed=1.30, pitch=0.85, cach_noi="khong_ma"),
-      "B": dict(ref="xu.wav", speed=1.30, pitch=1.00, cach_noi="khong_ma")}
+BE_BO = {   # bộ giọng bé. "1": Tập 5 khủng long (mẫu cũ). "2": từ Video/Voice/Đô.m4a, Xu.m4a (12/2026), giữ cách nói của mẫu
+    "1": {"A": dict(ref="do.wav", speed=1.30, pitch=0.85, cach_noi="khong_ma"),
+          "B": dict(ref="xu.wav", speed=1.30, pitch=1.00, cach_noi="khong_ma")},
+    "2": {"A": dict(ref="do2.wav", speed=1.38, pitch=0.94, cach_noi=None),
+          "B": dict(ref="xu2.wav", speed=1.42, pitch=1.07, cach_noi=None)},
+    # "3": giọng Trang (hienrungnho/giong/Trang-voice.wav, 8.8–15.8 s) đóng cả hai vai; chỉnh rất nhẹ (chủ kênh chê giọng bị đổi nhiều)
+    "3": {"A": dict(ref="trang.wav", speed=1.12, pitch=1.00, cach_noi=None),
+          "B": dict(ref="trang.wav", speed=1.14, pitch=1.05, cach_noi=None)},
+    # "4": hai bé thu riêng ngày 28/12/2026 (Voice/Do_moi.wav 0–9.5 s, Xu_moi.wav 37.3–44.5 s), giữ cách nói của bé, gần như không chỉnh
+    "4": {"A": dict(ref="do_moi.wav", speed=1.06, pitch=1.00, cach_noi=None),
+          "B": dict(ref="xu_moi.wav", speed=1.16, pitch=1.00, cach_noi=None),
+          # "K" = Đô kể chuyện / giải thích (câu "A>:"): mẫu là đoạn bé đọc "Để anh hai kể cho nghe nha. Hồi xưa..."
+          "K": dict(ref="do_ke.wav", speed=1.03, pitch=1.00, cach_noi=None)}}
+BE = BE_BO[os.environ.get("DOXU_BO", "4")]
 VENV_PY = os.environ.get("DOXU_VENV", "d:/DuyenNguyen/venv-tts/Scripts/python.exe")
-TONE = {"": (0, 0, 0), "!": (7, 9, 6), "~": (-9, -9, 0), "?": (3, 6, 0), "#": (-12, -7, -32), "^": (13, 17, 12)}
-GAP_LINE, GAP_TO_OTHER, GAP_PUNCH, GAP_SEG = 0.18, 0.24, 0.50, 2.6
+TONE = {"": (0, 0, 0), "!": (7, 9, 6), "~": (-9, -9, 0), "?": (3, 6, 0), "#": (-12, -7, -32), "^": (13, 17, 12), ">": (-3, -4, 0)}
+GAP_LINE, GAP_TO_OTHER, GAP_PUNCH = 0.18, 0.24, 0.50
+GAP_SEG = float(os.environ.get("DOXU_GAP_SEG", "2.6"))   # khoảng chuyển cảnh giữa hai đoạn
 GAP_CHUNK, GAP_DOTS = 0.16, 0.45
 GAP_AFTER_PUNCH = 0.45      # sau câu chốt "~": chừa chỗ cười / "tiêu hóa"
 GAP_INTERRUPT = 0.06        # "^" chen ngang
@@ -50,13 +63,16 @@ def parse(md):
             name = s[3:].strip()
             cur = {"id": name.split("|")[0].strip(), "title": name.split("|")[-1].strip(), "lines": [], "mood": ""}
             secs.append(cur); continue
+        mp = re.match(r"^⏸\s*([\d.]+)", s)            # ⏸ 4 : chừa 4 giây im lặng trước câu kế (cho người xem đoán / xem hình)
+        if mp and cur is not None:
+            cur["pre"] = cur.get("pre", 0) + float(mp.group(1)); continue
         mg = re.match(r"^@giong:\s*(\w+)", s)
         if mg and cur is not None:
             cur["mood"] = mg.group(1); continue
-        m = re.match(r"^([AB])([!~?#^]?):\s*(.+)$", s)
+        m = re.match(r"^([AB])([!~?#^>]?):\s*(.+)$", s)
         if m and cur is not None:
             who, tone, text = m.groups()
-            cur["lines"].append({"who": who, "tone": tone, "raw": text})
+            cur["lines"].append({"who": who, "tone": tone, "raw": text, "pre": cur.pop("pre", 0)})
     return secs
 
 
@@ -135,7 +151,8 @@ def alias(chunk):
 
 def prosody(who, tone, chunk, k, n, mood="", name=False):
     voice, r, p = BASE[who]; dr, dp, dv = TONE[tone]
-    if GIONG == "be": voice, r, p = "be:" + who, 0, 0      # giọng bé đã là giọng trẻ con thật
+    if GIONG == "be":                                    # giọng bé đã là giọng trẻ con thật
+        voice, r, p = "be:" + ("K" if tone == ">" and "K" in BE else who), 0, 0
     r += dr; p += dp; v = dv
     if tone != "^":
         mr, mp, mv = MOOD.get(mood, (0, 0, 0)); r += mr; p += mp; v += mv
@@ -145,7 +162,7 @@ def prosody(who, tone, chunk, k, n, mood="", name=False):
     if end.endswith("?") or end.endswith("?!"): p += 8; r += 2          # câu hỏi lên giọng
     elif end.endswith("!"): p += 4; r += 3                                 # cảm thán bật lên
     elif end.endswith("..."): p -= 3; r -= 6                               # ngập ngừng, kéo dài
-    if tone in ("", "~") and n > 1: p -= min(6, 2 * k)                     # hạ giọng dần như nói thật
+    if tone in ("", "~", ">") and n > 1: p -= min(6, 2 * k)                     # hạ giọng dần như nói thật
     if tone == "~" and k == n - 1 and n > 1: p -= 4; r -= 5                # câu chốt tỉnh bơ
     if tone == "!" and k == 0: p += 3
     return voice, f"{r:+d}%", f"{p:+d}Hz", f"{v:+d}%"
@@ -202,7 +219,8 @@ def be_batch(jobs):
     for key, sp, who, r, p, vo, raw in todo:
         with wave.open(raw) as w: rsr = w.getframerate()
         rf = 1 + int(r.rstrip("%")) / 100; vf = max(0.2, 1 + int(vo.rstrip("%")) / 100)
-        pf = BE[who]["pitch"] * min(1.08, max(0.92, 1 + int(p.rstrip("Hz")) / 400))     # ngữ điệu nhẹ quanh cao độ gốc
+        lo = 0.03 if BE is BE_BO["3"] or BE is BE_BO["4"] else 0.08
+        pf = BE[who]["pitch"] * min(1 + lo, max(1 - lo, 1 + int(p.rstrip("Hz")) / 400))     # ngữ điệu nhẹ quanh cao độ gốc
         tempo = BE[who]["speed"] * rf / pf
         af = (f"silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-38dB,"      # bỏ khoảng lặng thừa giữa câu
               f"asetrate={int(rsr * pf)},aresample={SR},atempo={tempo:.4f},volume={vf:.3f}")
@@ -333,6 +351,7 @@ async def main():
                 if ln["tone"] == "~": gap = GAP_PUNCH
                 if s["lines"][j - 1]["tone"] == "~": gap = max(gap, GAP_AFTER_PUNCH)
                 if ln["tone"] == "^" and ln["who"] != prev: gap = GAP_INTERRUPT
+            gap += ln.get("pre", 0)
             parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
             if j == 0: seg_t0[s["id"]] = round(t, 3)
             t_line, words = t, []
@@ -345,7 +364,7 @@ async def main():
                 ws = [[round(t + a - cut, 3), round(t + b - cut, 3), w] for a, b, w in c["words"]]
                 words += map_words(ws, c["disp"])
                 parts.append(pcm); t += len(pcm) / SR
-            tl.append({"t0": round(t_line, 3), "t1": round(t, 3), "who": ln["who"], "tone": ln["tone"],
+            tl.append({"t0": round(t_line, 3), "t1": round(t, 3), "who": ln["who"], "tone": ln["tone"], "pre": ln.get("pre", 0),
                        "text": ln["text"], "sec": s["id"], "words": words, "mood": s["mood"],
                        "names": [[w[0], w[2].strip(".,!?;:…\"'()")] for w in words if w[2].strip(".,!?;:…\"'()") in NAMES]})
             prev = ln["who"]

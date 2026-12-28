@@ -27,3 +27,10 @@ cong-cu/vid/
 # video Tập 1 "sinh vật" + shorts: quá nặng cho hạn mức LFS miễn phí
 tap01/*.mp4
 tap01/shorts/*.mp4
+
+# Tắc kè hoa (tacke01): đưa file tiếng đã đọc lên để dựng ở máy khác (chủ kho đồng ý 28/12/2026).
+# Video thành phẩm quá nặng cho LFS; bản tiếng cũ giọng Trang chỉ để dự phòng.
+!tacke01/audio/tacke01-dai.wav
+tacke01/audio/_x.wav
+tacke01/audio-trang/
+tacke01/*.mp4

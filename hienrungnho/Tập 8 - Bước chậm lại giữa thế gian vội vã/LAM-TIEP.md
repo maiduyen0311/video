@@ -1,6 +1,6 @@
 # Tập 8 · Chuyến tàu của Xu: làm tiếp ở máy khác
 
-Bản mới nhất: v3 (1 phút 46 giây), giọng Trang do chủ kênh tạo, nhạc Gymnopédie No. 1. Video hoàn chỉnh không có trên git, dựng lại theo các bước dưới.
+Bản mới nhất: v3 (1 phút 46 giây), giọng Trang do chủ kênh tạo, nhạc Gymnopédie No. 1. Video v3 có sẵn trên git (qua LFS); sửa gì thì dựng lại theo các bước dưới.
 
 ## Lấy về
 ```
@@ -11,7 +11,7 @@ cd hienrungnho/studio && npm i
 
 ## Dựng ra video (chạy trong `hienrungnho/studio`)
 ```
-npx remotion render src/index.ts Tap08 "../Tập 8 - Bước chậm lại giữa thế gian vội vã/Chuyen tau cua Xu - v3.mp4" --crf=21
+npx remotion render src/index.ts Tap08 "../Tập 8 - Bước chậm lại giữa thế gian vội vã/Chuyen tau cua Xu - v4.mp4" --crf=21
 ```
 Đã có sẵn tiếng trộn `studio/public/tap/tap08_tau/tieng.wav`, nên chỉ sửa hình hay chữ thì không cần Python.
 

@@ -39,3 +39,6 @@ __pycache__/
 # Bộ nhớ đệm giọng đọc (có giọng bé nhân bản) và video khủng long mới (vượt hạn mức LFS)
 /@khamphavui88/cong-cu/cache/
 /@khamphavui88/khunglong05/*.mp4
+# Tập 8: tiếng đã trộn và clip gốc Flow, để dựng lại được ở máy khác
+!/hienrungnho/studio/public/tap/tap08_tau/giong.wav
+!/hienrungnho/studio/public/tap/tap08_tau/tieng.wav

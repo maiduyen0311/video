@@ -11,6 +11,7 @@
   "Đo": "Đô"
  },
  "ten": {
+    "Greenland": "Gờ rin len", "album": "an bum",
   "Anomalocaris": "A nô ma lô ca rít",
   "Arthropleura": "Ác thơ rô plơ ra",
   "Dimetrodon": "Đai mê trô đôn",
@@ -43,7 +44,15 @@
   "Ankylosaurus": "An ki lô xo rút",
   "Triceratops": "Tri xê ra tốp",
   "Madagascar": "Ma đa gát xca",
-  "Parson": "Pác xơn"
+  "Parson": "Pác xơn",
+  "Endurance": "En đu rần",
+  "Titanic": "Ti ta níc",
+  "Trieste": "Tri ét",
+  "Kaiko": "Cai cô",
+  "Nereus": "Nê rê út",
+  "titan": "ti tan",
+  "robot": "rô bốt",
+  "Robot": "Rô bốt"
  },
  "cho_phep": [
   "woa",

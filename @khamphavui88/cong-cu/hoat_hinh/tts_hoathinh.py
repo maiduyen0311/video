@@ -38,8 +38,25 @@ BE_BO = {   # bộ giọng bé. "1": Tập 5 khủng long (mẫu cũ). "2": từ
     "4": {"A": dict(ref="do_moi.wav", speed=1.06, pitch=1.00, cach_noi=None),
           "B": dict(ref="xu_moi.wav", speed=1.16, pitch=1.00, cach_noi=None),
           # "K" = Đô kể chuyện / giải thích (câu "A>:"): mẫu là đoạn bé đọc "Để anh hai kể cho nghe nha. Hồi xưa..."
-          "K": dict(ref="do_ke.wav", speed=1.03, pitch=1.00, cach_noi=None)}}
+          "K": dict(ref="do_ke.wav", speed=1.03, pitch=1.00, cach_noi=None)},
+    # "5": MỘT GIỌNG KỂ (từ tập cá voi, 29/12/2026): Đô kể cho Xu nghe. Mẫu Voice/Do_vuquan.wav 8.75–18.65 s, giữ đúng tốc độ file mẫu
+    "5": {"A": dict(ref="do_vuquan.wav", speed=1.00, pitch=1.00, cach_noi=None),
+          "B": dict(ref="xu_moi.wav", speed=1.16, pitch=1.00, cach_noi=None)},      # Xu chỉ hỏi một câu cuối tập
+    # "6": như "5" nhưng sát giọng Vũ Quân hơn: chất giọng lấy từ cả file (do_vuquan2.npz), chọn lần đọc giống nhất, bù âm cao, KHÔNG kéo cao độ
+    "6": {"A": dict(ref="do_vuquan2.wav", speed=1.00, pitch=1.00, cach_noi=None),
+          "B": dict(ref="xu_moi.wav", speed=1.16, pitch=1.00, cach_noi=None)},
+    # "7": tập 04 đáy đại dương (30/12/2026): giong-doc/khai_khang.wav 0–10,44 s. NGUYÊN BẢN: không chỉnh cao độ, tốc độ, âm sắc, độ to từng câu
+    "7": {"A": dict(ref="khai_khang.wav", speed=1.00, pitch=1.00, cach_noi=None),
+          "B": dict(ref="xu_moi.wav", speed=1.16, pitch=1.00, cach_noi=None)},
+    # "8": tập 05 (31/12/2026), hai anh em trò chuyện. Anh = khai_khang như bộ 7, em gái = giong-doc/thuy_trang.wav (6,62–13,75 s). NGUYÊN BẢN, không chỉnh gì
+    "8": {"A": dict(ref="khai_khang.wav", speed=1.00, pitch=1.00, cach_noi=None),
+          "B": dict(ref="thuy_trang.wav", speed=1.00, pitch=1.00, cach_noi=None)},
+    # "8b": như "8", em gái lấy mẫu 0–6,35 s của cùng file
+    "8b": {"A": dict(ref="khai_khang.wav", speed=1.00, pitch=1.00, cach_noi=None),
+           "B": dict(ref="thuy_trang_b.wav", speed=1.00, pitch=1.00, cach_noi=None)}}
+NGUYEN_BAN = os.environ.get("DOXU_BO") in ("7", "8", "8b")
 BE = BE_BO[os.environ.get("DOXU_BO", "4")]
+MOT_GIONG = os.environ.get("DOXU_BO", "4") in ("5", "6", "7", "8", "8b"); GIU_CAO_DO = os.environ.get("DOXU_BO") in ("6", "7", "8", "8b")
 VENV_PY = os.environ.get("DOXU_VENV", "d:/DuyenNguyen/venv-tts/Scripts/python.exe")
 TONE = {"": (0, 0, 0), "!": (7, 9, 6), "~": (-9, -9, 0), "?": (3, 6, 0), "#": (-12, -7, -32), "^": (13, 17, 12), ">": (-3, -4, 0)}
 GAP_LINE, GAP_TO_OTHER, GAP_PUNCH = 0.18, 0.24, 0.50
@@ -153,6 +170,7 @@ def prosody(who, tone, chunk, k, n, mood="", name=False):
     voice, r, p = BASE[who]; dr, dp, dv = TONE[tone]
     if GIONG == "be":                                    # giọng bé đã là giọng trẻ con thật
         voice, r, p = "be:" + ("K" if tone == ">" and "K" in BE else who), 0, 0
+    if GIONG == "be" and MOT_GIONG: dr = max(-5, min(1, dr))      # một giọng kể: không tăng tốc, giữ rõ chữ
     r += dr; p += dp; v = dv
     if tone != "^":
         mr, mp, mv = MOOD.get(mood, (0, 0, 0)); r += mr; p += mp; v += mv
@@ -204,26 +222,33 @@ def be_batch(jobs):
     for sp, v, r, p, vo in jobs:
         if not v.startswith("be:"): continue
         key = tts_key(sp, v, r, p, vo)
-        if os.path.exists(os.path.join(CACHE, key + ".wav")) and os.path.exists(os.path.join(CACHE, key + ".json")): continue
         who = v[3:]; ref = os.path.join(GIONG_DIR, BE[who]["ref"])
         rk = hashlib.md5(f"raw2|{hashlib.md5(open(ref, 'rb').read()).hexdigest()[:8]}|{BE[who]['cach_noi']}|{sp}".encode()).hexdigest()[:12]
         raw = os.path.join(CACHE, "be_" + rk + ".wav")
+        cu = os.path.join(CACHE, key + ".wav")             # bản đọc gốc mới hơn thì làm lại
+        if os.path.exists(cu) and os.path.exists(cu[:-4] + ".json") and not (os.path.exists(raw) and os.path.getmtime(raw) > os.path.getmtime(cu)): continue
         todo.append((key, sp, who, r, p, vo, raw))
         if not os.path.exists(raw) and raw not in seen:
-            seen.add(raw); raw_jobs.append({"text": sp, "ref": ref, "out": raw, "cach_noi": BE[who]["cach_noi"]})
+            seen.add(raw); raw_jobs.append({"text": sp, "ref": ref, "out": raw, "cach_noi": BE[who]["cach_noi"], "chon": MOT_GIONG})
     if raw_jobs:
         print(f"Giọng bé: nhái {len(raw_jobs)} đoạn mới (VieNeu, offline)...", flush=True)
         jf = os.path.join(tempfile.gettempdir(), "doxu_be_jobs.json")
-        json.dump(raw_jobs, open(jf, "w", encoding="utf-8"), ensure_ascii=False)
-        subprocess.run([VENV_PY, "-I", os.path.join(HERE, "giong_be.py"), jf], check=True)
+        ps = []                                            # 2 tiến trình đọc song song (máy 16 GB RAM chịu được)
+        for q in range(2 if len(raw_jobs) > 6 else 1):
+            fq = jf.replace(".json", f"_{q}.json")
+            json.dump(raw_jobs[q::2] if len(raw_jobs) > 6 else raw_jobs, open(fq, "w", encoding="utf-8"), ensure_ascii=False)
+            ps.append(subprocess.Popen([VENV_PY, "-I", os.path.join(HERE, "giong_be.py"), fq]))
+        if any([p_.wait() for p_ in ps]): raise SystemExit("Đọc giọng lỗi")
     for key, sp, who, r, p, vo, raw in todo:
         with wave.open(raw) as w: rsr = w.getframerate()
-        rf = 1 + int(r.rstrip("%")) / 100; vf = max(0.2, 1 + int(vo.rstrip("%")) / 100)
-        lo = 0.03 if BE is BE_BO["3"] or BE is BE_BO["4"] else 0.08
+        rf = 1 + min(int(r.rstrip("%")), 2 if MOT_GIONG else 99) / 100; vf = max(0.2, 1 + int(vo.rstrip("%")) / 100)
+        lo = 0.03 if (MOT_GIONG or BE in (BE_BO["3"], BE_BO["4"])) else 0.08
+        if GIU_CAO_DO: lo = 0
         pf = BE[who]["pitch"] * min(1 + lo, max(1 - lo, 1 + int(p.rstrip("Hz")) / 400))     # ngữ điệu nhẹ quanh cao độ gốc
         tempo = BE[who]["speed"] * rf / pf
-        af = (f"silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-38dB,"      # bỏ khoảng lặng thừa giữa câu
+        af = (f"silenceremove=stop_periods=-1:stop_duration={0.4 if MOT_GIONG else 0.12}:stop_threshold=-38dB,"      # bỏ khoảng lặng thừa giữa câu
               f"asetrate={int(rsr * pf)},aresample={SR},atempo={tempo:.4f},volume={vf:.3f}")
+        if NGUYEN_BAN: af = f"aresample={SR}"
         out = os.path.join(CACHE, key + ".wav")
         subprocess.run([FF, "-y", "-loglevel", "error", "-i", raw, "-af", af, "-ac", "1", "-ar", str(SR), out], check=True)
         rawpcm = subprocess.run([FF, "-loglevel", "error", "-i", out, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
@@ -298,7 +323,7 @@ def fmt(t):
 async def main():
     md, code = sys.argv[1], sys.argv[2]
     OUT = os.path.join(ROOT, code, "audio"); os.makedirs(OUT, exist_ok=True)
-    secs = parse(md)
+    secs = [s for s in parse(md) if s["lines"]]          # bỏ mục không có lời (bảng số liệu, nguồn)
     errs = lint(secs)
     if errs:
         print("SOÁT TỪ VỰNG: CHẶN vì", len(errs), "lỗi"); [print("  -", e) for e in errs]
@@ -309,6 +334,9 @@ async def main():
     SEM = asyncio.Semaphore(3)
     if GIONG == "be":   # hội thoại: đáp nhanh như nói chuyện thật, chỉ ngừng ở câu chốt
         GAP_LINE, GAP_TO_OTHER, GAP_PUNCH, GAP_AFTER_PUNCH, GAP_INTERRUPT = 0.10, 0.12, 0.38, 0.35, 0.0
+        if MOT_GIONG: GAP_LINE, GAP_PUNCH, GAP_AFTER_PUNCH = 0.34, 0.55, 0.55     # một người kể: có chỗ lấy hơi
+        if NGUYEN_BAN: GAP_LINE, GAP_PUNCH, GAP_AFTER_PUNCH = 0.50, 0.60, 0.65     # nghỉ dài hơn chút cho nhịp kể khoan thai
+        if os.environ.get("DOXU_BO", "")[:1] == "8": GAP_TO_OTHER, GAP_PUNCH, GAP_AFTER_PUNCH = 0.30, 0.45, 0.50     # hai người trò chuyện
     jobs = []
     for s in secs:
         for ln in s["lines"]:
@@ -361,6 +389,8 @@ async def main():
                     if c["sub"] or c["name"] or ln["chunks"][k - 1]["name"]: g = GAP_NAME if (c["name"] or ln["chunks"][k - 1]["name"]) else 0.04
                     parts.append(np.zeros(int(g * SR), np.float32)); t += g
                 pcm, cut = load_pcm(c["key"])
+                if NGUYEN_BAN:                                   # chỉ cân độ to đều giữa các câu (nhân một hệ số), không nén
+                    pcm = pcm * min(0.20 / np.sqrt((pcm[np.abs(pcm) > .02] ** 2).mean()), .95 / np.abs(pcm).max())
                 ws = [[round(t + a - cut, 3), round(t + b - cut, 3), w] for a, b, w in c["words"]]
                 words += map_words(ws, c["disp"])
                 parts.append(pcm); t += len(pcm) / SR
@@ -374,7 +404,7 @@ async def main():
     pcm16 = (np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()
     wav = os.path.join(OUT, f"{code}-dai.wav")
     subprocess.run([FF, "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), wav], input=pcm16, check=True)
+                    "-af", "anull" if NGUYEN_BAN else "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), wav], input=pcm16, check=True)
 
     srt, n = [], 1
     for e in tl:

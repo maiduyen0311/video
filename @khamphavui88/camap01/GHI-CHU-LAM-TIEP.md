@@ -14,7 +14,16 @@
 
 **Việc tiếp theo**
 1. Soát dáng từng con so với ảnh mẫu.
-2. Đọc giọng: lập mẫu bằng `cong-cu/hoat_hinh/lap_mau_giong.py`, rồi đặt `DOXU_GIONG=be`, `DOXU_BO=8` và chạy `cong-cu/hoat_hinh/tts_hoathinh.py kich-ban/sinh-vat/tap05-ca-map.md camap01`. Câu ngắn của anh: đọc nhiều lần, chọn lần giống bản đã duyệt nhất. Soát chữ bằng `soat_giong.py`.
+2. Đọc giọng: đặt `DOXU_GIONG=be`, `DOXU_BO=8` và chạy `cong-cu/hoat_hinh/tts_hoathinh.py kich-ban/sinh-vat/tap05-ca-map.md camap01`. Câu ngắn của anh: đọc nhiều lần, chọn lần giống bản đã duyệt nhất. Soát chữ bằng `soat_giong.py`.
 3. Dựng video: viết `sv05_camap.py` theo khuôn `cong-cu/hoat_hinh/sv04_daiduong.py`; các biến thể `_a`, `_b` và ghi chú dựng nằm cuối file prompt.
 
-**Không có trên git:** các file giọng (`giong-doc/`, `camap01/giong-thu/`, `cong-cu/giong/`) và toàn bộ tập 04 (`daiduong01/`).
+**File giọng (chủ kênh đồng ý đưa lên git 31/12/2026)**
+- Bản thu gốc: `giong-doc/khai_khang.wav` (anh), `giong-doc/thuy_trang.wav` (em). Mẫu đã lập: `cong-cu/giong/khai_khang.*`, `thuy_trang.*`, `thuy_trang_b.*`, không cần lập lại.
+- Giọng anh chuẩn để so: `daiduong01/giong-thu/giong-thu-khai-khang.mp3` và `.wav`.
+- Bản thử đã duyệt: `camap01/giong-thu/hai-anh-em-ban-3.mp3`.
+
+**Công cụ nhỏ** (`camap01/cong-cu/`, chạy ở thư mục `@khamphavui88`)
+- `doc_lai_giong_anh.py`, `chon_va_ghep_giong.py`: đọc lại câu của anh nhiều lần, chấm theo giọng đã duyệt rồi ghép. Đang viết cho đoạn thử, đọc cả tập thì đổi đường dẫn timeline.
+- `pr2.py` (dùng chung `pr.py`): tạo lại file prompt Flow và đối chiếu từng hình với câu thoại. Chỉ chạy `pr2.py`.
+
+**Không có trên git:** phần còn lại của tập 03 (`cavoi01/`) và tập 04 (`daiduong01/`). Máy ở nhà cần có venv-tts với vieneu, faster-whisper, librosa để đọc giọng; đường dẫn đặt qua biến `DOXU_VENV`.

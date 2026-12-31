@@ -1,0 +1,25 @@
+[1] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 5s đúng 0.94 4.0 chữ/s
+   viết: Đâu, để anh xem. À, nó đang bơi về phía mình đó, to như chiếc xe buýt luôn!
+   nghe: Đâu? Để anh xem. À, nó đang bơi về phía mình đó, to như chiếc xe bít luôn.
+[3] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 14s đúng 0.69 4.9 chữ/s
+   viết: Không sao đâu. Cá nhám voi đó, con cá lớn nhất thế giới!
+   nghe: Không sao đâu, cả nhằm voi đó còn cả lớn nhất thế giới.
+[5] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 20s đúng 0.91 4.7 chữ/s
+   viết: Không đâu, nó chỉ thích mấy con tép tí xíu với trứng cá thôi. Cứ há miệng ra mà bơi, nước chảy vào rồi chảy ra, còn đồ ăn thì ở lại.
+   nghe: Không đâu, nó chỉ thích mấy con tét tý xíu với chứng cá thôi, cứ há miệng ra mà bơi.  Nước chảy vào rồi chảy ra, còn đồ ăn thì ở lại.
+[6] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 27s đúng 0.94 4.1 chữ/s
+   viết: To đùng vậy mà ăn bé tí, ngộ ghê! Chắc ăn hoài ăn hoài mới no nhỉ.
+   nghe: To đúng vậy mà ăn bé tí, ngộ ghê, chắc ăn hoài ăn hoài mới no nhỉ.
+[7] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 32s đúng 0.92 5.4 chữ/s
+   viết: Bởi vậy cái miệng nó mới rộng hơn cả một mét đó!
+   nghe: Bởi vậy, cái miệng nó mới rộng hơn cả 1 mét đó.
+[9] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 39s đúng 0.95 4.6 chữ/s
+   viết: Ừ, giống thật! Mà mỗi con có một kiểu chấm riêng, không con nào giống con nào. Mấy nhà khoa học còn mượn cách nhận ra ngôi sao trên trời, để nhận ra từng con nữa đó.
+   nghe: Ừ, giống thật, mà mỗi con có một kiểu chấm riêng, không con nào giống con nào.  Mấy nhà khoa học còn mượn cách nhận ra nguôi sao trên trời để nhận ra từ con nữa đó.
+[11] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 50s đúng 0.88 5.6 chữ/s
+   viết: Nghe còn hay hơn tên thật của nó.
+   nghe: Nghe còn hay hơn tinh thật của nó.
+[13] 1. Đoạn đối thoại (từ ngữ pha trộn, nhẹ và vui) 57s đúng 0.90 4.3 chữ/s
+   viết: Đi thôi, xem thử phía trước còn ai nữa nào.
+   nghe: Vì thôi, xem thử phía trước còn ai nữa nào.
+đã soát 14 câu
